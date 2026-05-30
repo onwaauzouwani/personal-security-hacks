@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Security Hacks — Security Made Simple</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --bg2: #0f1218;
+    --bg3: #141820;
+    --accent: #00e5a0;
+    --accent2: #00b8ff;
+    --accent3: #ff4d6d;
+    --warn: #ffb703;
+    --text: #e8ecf0;
+    --text-muted: #7a8898;
+    --border: rgba(0,229,160,0.15);
+    --card-bg: rgba(255,255,255,0.03);
+    --glow: 0 0 40px rgba(0,229,160,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,12,16,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .nav-logo span {
+    color: var(--accent);
+  }
+
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: #000;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #000 !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 500 !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(0,229,160,0.4) !important;
+    color: #000 !important;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 4rem 4rem;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+  }
+
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+  }
+
+  .blob1 {
+    width: 500px; height: 500px;
+    background: rgba(0,229,160,0.07);
+    top: -100px; right: -100px;
+    animation: blobFloat 8s ease-in-out infinite;
+  }
+
+  .blob2 {
+    width: 300px; height: 300px;
+    background: rgba(0,184,255,0.06);
+    bottom: 0; left: 100px;
+    animation: blobFloat 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes blobFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,229,160,0.1);
+    border: 1px solid rgba(0,229,160,0.3);
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+    position: relative;
+  }
+
+  .hero h1 em::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    opacity: 0.4;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.25s;
+    box-shadow: 0 4px 30px rgba(0,229,160,0.25);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(0,229,160,0.4);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: all 0.25s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,229,160,0.05);
+  }
+
+  /* STATS STRIP */
+  .stats-strip {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: center;
+    gap: 6rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .stat:nth-child(1) { animation-delay: 0.1s; }
+  .stat:nth-child(2) { animation-delay: 0.2s; }
+  .stat:nth-child(3) { animation-delay: 0.3s; }
+  .stat:nth-child(4) { animation-delay: 0.4s; }
+
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION STYLES */
+  section { padding: 6rem 4rem; max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 480px;
+    line-height: 1.75;
+    margin-bottom: 3.5rem;
+  }
+
+  /* THREAT TICKER */
+  .ticker-wrap {
+    background: rgba(255,75,109,0.06);
+    border: 1px solid rgba(255,75,109,0.2);
+    border-radius: 8px;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    overflow: hidden;
+    max-width: 1200px;
+    margin: 0 4rem 0;
+  }
+
+  .ticker-tag {
+    background: var(--accent3);
+    color: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+  }
+
+  .ticker-scroll {
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .ticker-inner {
+    display: flex;
+    gap: 3rem;
+    animation: ticker 25s linear infinite;
+    white-space: nowrap;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* TIPS GRID */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .tip-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .tip-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,229,160,0.04) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .tip-card:hover {
+    border-color: rgba(0,229,160,0.35);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), var(--glow);
+  }
+
+  .tip-card:hover::before { opacity: 1; }
+
+  .tip-icon-wrap {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .tip-level {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+  }
+
+  .level-basic { color: var(--accent); background: rgba(0,229,160,0.1); }
+  .level-medium { color: var(--warn); background: rgba(255,183,3,0.1); }
+  .level-advanced { color: var(--accent3); background: rgba(255,75,109,0.1); }
+
+  .tip-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .tip-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+
+  .tip-action {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+
+  .tip-action:hover { gap: 0.7rem; }
+
+  /* CATEGORIES */
+  .categories-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 5rem 0;
+  }
+
+  .categories-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .cat-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .cat-card:hover {
+    border-color: var(--accent);
+    background: rgba(0,229,160,0.04);
+    transform: translateY(-2px);
+  }
+
+  .cat-emoji { font-size: 2rem; display: block; margin-bottom: 0.6rem; }
+
+  .cat-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .cat-card p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  /* THREAT METER */
+  .threat-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 4rem;
+  }
+
+  .threat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .threat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .threat-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    transition: all 0.25s;
+  }
+
+  .threat-item:hover {
+    border-color: rgba(0,229,160,0.2);
+    background: rgba(0,229,160,0.02);
+  }
+
+  .threat-rank {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    width: 24px;
+  }
+
+  .threat-name {
+    flex: 1;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .threat-bar-wrap {
+    flex: 2;
+    background: rgba(255,255,255,0.05);
+    border-radius: 100px;
+    height: 6px;
+    overflow: hidden;
+  }
+
+  .threat-bar {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 1.5s ease;
+  }
+
+  .threat-pct {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    width: 36px;
+    text-align: right;
+  }
+
+  /* WEEKLY TIP SPOTLIGHT */
+  .spotlight {
+    background: linear-gradient(135deg, rgba(0,229,160,0.08) 0%, rgba(0,184,255,0.05) 100%);
+    border: 1px solid rgba(0,229,160,0.2);
+    border-radius: 20px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    max-width: 1200px;
+    margin: 0 4rem 6rem;
+  }
+
+  .spotlight::after {
+    content: '🔒';
+    position: absolute;
+    right: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 8rem;
+    opacity: 0.05;
+  }
+
+  .spotlight-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .spotlight h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.8rem;
+  }
+
+  .spotlight p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 600px;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .step-num {
+    width: 24px; height: 24px;
+    background: var(--accent);
+    color: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.72rem;
+    flex-shrink: 0;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* QUIZ SECTION */
+  .quiz-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 5rem 0;
+  }
+
+  .quiz-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 4rem;
+    text-align: center;
+  }
+
+  .quiz-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-top: 2rem;
+    text-align: left;
+  }
+
+  .quiz-q {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .quiz-opt {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+  }
+
+  .quiz-opt:hover {
+    border-color: var(--accent);
+    background: rgba(0,229,160,0.05);
+    color: var(--accent);
+  }
+
+  .quiz-opt.correct {
+    border-color: var(--accent);
+    background: rgba(0,229,160,0.1);
+    color: var(--accent);
+  }
+
+  .quiz-opt.wrong {
+    border-color: var(--accent3);
+    background: rgba(255,75,109,0.1);
+    color: var(--accent3);
+  }
+
+  .quiz-result {
+    display: none;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-top: 0.5rem;
+  }
+
+  .quiz-result.show { display: block; }
+  .quiz-result.pass { background: rgba(0,229,160,0.08); color: var(--accent); border: 1px solid rgba(0,229,160,0.2); }
+  .quiz-result.fail { background: rgba(255,75,109,0.08); color: var(--accent3); border: 1px solid rgba(255,75,109,0.2); }
+
+  /* FACEBOOK CTA */
+  .fb-cta {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 4rem 6rem;
+  }
+
+  .fb-cta-inner {
+    background: linear-gradient(135deg, #1877f2 0%, #0a58ca 100%);
+    border-radius: 20px;
+    padding: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fb-cta-inner::before {
+    content: 'f';
+    position: absolute;
+    right: 4rem;
+    font-size: 14rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.06);
+    font-family: 'Syne', sans-serif;
+    line-height: 1;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .fb-cta-content h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 0.7rem;
+    letter-spacing: -0.02em;
+  }
+
+  .fb-cta-content p {
+    opacity: 0.85;
+    font-size: 0.95rem;
+    max-width: 450px;
+    line-height: 1.7;
+  }
+
+  .btn-fb {
+    background: #fff;
+    color: #1877f2;
+    padding: 1rem 2.2rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: all 0.25s;
+    white-space: nowrap;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+
+  .btn-fb:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+  }
+
+  /* NEWSLETTER */
+  .newsletter {
+    border-top: 1px solid var(--border);
+    background: var(--bg2);
+    padding: 4rem 0;
+  }
+
+  .newsletter-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 4rem;
+    text-align: center;
+  }
+
+  .newsletter h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .newsletter p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .email-form {
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .email-input {
+    background: var(--bg3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 0.75rem 1.2rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    min-width: 260px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .email-input:focus { border-color: var(--accent); }
+  .email-input::placeholder { color: var(--text-muted); }
+
+  .btn-sub {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-sub:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(0,229,160,0.4);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 100%;
+  }
+
+  .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .footer-brand span { color: var(--accent); }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  /* SCROLL ANIMATION */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .stats-strip { padding: 2rem 1.5rem; gap: 2rem; }
+    .ticker-wrap { margin: 0 1.5rem; }
+    .spotlight { margin: 0 1.5rem 4rem; padding: 2rem; }
+    .fb-cta { padding: 0 1.5rem 4rem; }
+    .fb-cta-inner { padding: 2.5rem; }
+    .threat-section { padding: 4rem 1.5rem; }
+    .categories-inner { padding: 0 1.5rem; }
+    .newsletter-inner { padding: 0 1.5rem; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">🛡</div>
+    Personal<span>Security</span>Hacks
+  </a>
+  <ul class="nav-links">
+    <li><a href="#tips">Security Tips</a></li>
+    <li><a href="#threats">Threat Radar</a></li>
+    <li><a href="#quiz">Test Yourself</a></li>
+    <li><a href="#join" class="nav-cta">Join Facebook</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      SECURITY AWARENESS · RISK PREVENTION
+    </div>
+    <h1>Stay Safe in a<br><em>Digital World</em><br>That Never Sleeps</h1>
+    <p>Practical, no-jargon security tips that actually work. Join thousands of people who've made security education simple, actionable, and part of their daily routine.</p>
+    <div class="hero-actions">
+      <a href="#tips" class="btn-primary">→ Start Learning</a>
+      <a href="#join" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Follow on Facebook
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat">
+    <div class="stat-number">50K+</div>
+    <div class="stat-label">Community Members</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">200+</div>
+    <div class="stat-label">Security Tips Posted</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">3×</div>
+    <div class="stat-label">Weekly Updates</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">Free Forever</div>
+  </div>
+</div>
+
+<!-- THREAT TICKER -->
+<div class="ticker-wrap" style="margin-top: 3rem;">
+  <span class="ticker-tag">⚠ LIVE THREATS</span>
+  <div class="ticker-scroll">
+    <div class="ticker-inner">
+      <span>📧 Phishing emails up 40% this quarter</span>
+      <span>🔑 2.4B passwords leaked in 2024 data breaches</span>
+      <span>📱 Mobile malware targeting banking apps on the rise</span>
+      <span>🤖 AI-generated deepfake scams targeting families</span>
+      <span>🛒 Holiday season online shopping fraud at record highs</span>
+      <span>📧 Phishing emails up 40% this quarter</span>
+      <span>🔑 2.4B passwords leaked in 2024 data breaches</span>
+      <span>📱 Mobile malware targeting banking apps on the rise</span>
+      <span>🤖 AI-generated deepfake scams targeting families</span>
+      <span>🛒 Holiday season online shopping fraud at record highs</span>
+    </div>
+  </div>
+</div>
+
+<!-- SPOTLIGHT TIP -->
+<div class="spotlight" style="margin-top: 5rem;">
+  <div class="spotlight-tag">
+    ✦ TIP OF THE WEEK
+  </div>
+  <h2>Enable Two-Factor Authentication<br>on Everything You Own</h2>
+  <p>One simple action cuts your account takeover risk by over 99%. Most hacks succeed because of passwords alone — 2FA makes stolen passwords worthless to attackers.</p>
+  <div class="steps-list">
+    <div class="step-item"><div class="step-num">1</div><span>Go to your account settings on any platform (Gmail, WhatsApp, Facebook)</span></div>
+    <div class="step-item"><div class="step-num">2</div><span>Find "Security" or "Privacy" and look for Two-Factor or Two-Step Verification</span></div>
+    <div class="step-item"><div class="step-num">3</div><span>Enable it using an authenticator app (Google Authenticator or Authy) — not SMS</span></div>
+    <div class="step-item"><div class="step-num">4</div><span>Save your backup codes somewhere safe offline</span></div>
+  </div>
+  <a href="#join" class="btn-primary" style="display:inline-flex;">Get This Week's Full Tip →</a>
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories-section">
+  <div class="categories-inner">
+    <div class="section-label">What We Cover</div>
+    <h2 class="section-title">Security for Every Part<br>of Your Life</h2>
+    <p class="section-sub" style="margin-bottom: 2.5rem;">From your phone to your bank account, we break security into digestible, real-world categories.</p>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <span class="cat-emoji">🔐</span>
+        <h4>Passwords</h4>
+        <p>Create & manage unbreakable credentials</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-emoji">📱</span>
+        <h4>Mobile Safety</h4>
+        <p>Protect your phone from threats & spyware</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-emoji">📧</span>
+        <h4>Phishing & Scams</h4>
+        <p>Spot and avoid sophisticated attacks</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-emoji">🌐</span>
+        <h4>Online Privacy</h4>
+        <p>Minimize your digital footprint</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-emoji">💳</span>
+        <h4>Financial Security</h4>
+        <p>Guard your money and banking details</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-emoji">🏠</span>
+        <h4>Home Network</h4>
+        <p>Secure your Wi-Fi and smart devices</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-emoji">👨‍👩‍👧</span>
+        <h4>Family Safety</h4>
+        <p>Protect kids and older relatives online</p>
+      </div>
+      <div class="cat-card">
+        <span class="cat-emoji">💼</span>
+        <h4>Work Security</h4>
+        <p>Remote work and corporate data safety</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIPS GRID -->
+<section id="tips">
+  <div class="section-label">Actionable Tips</div>
+  <h2 class="section-title">Quick Security Hacks<br>You Can Apply Today</h2>
+  <p class="section-sub">Each tip is designed to take less than 5 minutes to implement — because security shouldn't be complicated.</p>
+
+  <div class="tips-grid">
+    <div class="tip-card reveal">
+      <div class="tip-icon-wrap" style="background:rgba(0,229,160,0.1);">🔑</div>
+      <span class="tip-level level-basic">Basic</span>
+      <h3>Use a Password Manager</h3>
+      <p>Stop reusing passwords. A manager generates and stores unique, strong passwords for every site — so you only need to remember one master password.</p>
+      <a href="#join" class="tip-action">Learn how to set one up →</a>
+    </div>
+    <div class="tip-card reveal">
+      <div class="tip-icon-wrap" style="background:rgba(255,183,3,0.1);">🕵️</div>
+      <span class="tip-level level-medium">Important</span>
+      <h3>Check if You've Been Breached</h3>
+      <p>Visit haveibeenpwned.com and enter your email. If it shows up in a breach, change that password everywhere you used it — immediately.</p>
+      <a href="#join" class="tip-action">Step-by-step guide →</a>
+    </div>
+    <div class="tip-card reveal">
+      <div class="tip-icon-wrap" style="background:rgba(0,184,255,0.1);">📵</div>
+      <span class="tip-level level-basic">Basic</span>
+      <h3>Lock Down Your Phone</h3>
+      <p>Enable face/fingerprint lock, set auto-lock to 30 seconds, encrypt storage, and never leave your phone unlocked and unattended — ever.</p>
+      <a href="#join" class="tip-action">Full phone checklist →</a>
+    </div>
+    <div class="tip-card reveal">
+      <div class="tip-icon-wrap" style="background:rgba(255,75,109,0.1);">🎣</div>
+      <span class="tip-level level-medium">Important</span>
+      <h3>Spot a Phishing Email in 10 Seconds</h3>
+      <p>Hover over links before clicking. Check the sender's real email domain. Urgency + requests for personal info = almost always a scam.</p>
+      <a href="#join" class="tip-action">See real examples →</a>
+    </div>
+    <div class="tip-card reveal">
+      <div class="tip-icon-wrap" style="background:rgba(0,229,160,0.1);">📶</div>
+      <span class="tip-level level-basic">Basic</span>
+      <h3>Never Use Public Wi-Fi Without a VPN</h3>
+      <p>Hackers on coffee shop Wi-Fi can intercept everything you send. A VPN encrypts your traffic — making you invisible on open networks.</p>
+      <a href="#join" class="tip-action">Best free VPNs →</a>
+    </div>
+    <div class="tip-card reveal">
+      <div class="tip-icon-wrap" style="background:rgba(255,183,3,0.1);">🔔</div>
+      <span class="tip-level level-advanced">Advanced</span>
+      <h3>Set Up Account Alerts</h3>
+      <p>Enable login notifications and transaction alerts on all banking and social accounts. Catching a breach within minutes — not months — saves everything.</p>
+      <a href="#join" class="tip-action">How to enable alerts →</a>
+    </div>
+  </div>
+</section>
+
+<!-- THREAT RADAR -->
+<div class="threat-section" id="threats">
+  <div class="threat-header">
+    <div>
+      <div class="section-label">Threat Radar</div>
+      <h2 class="section-title">Today's Biggest<br>Security Risks</h2>
+    </div>
+    <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 240px; text-align: right;">Updated weekly based on global cybersecurity reports</p>
+  </div>
+
+  <div class="threat-list">
+    <div class="threat-item reveal">
+      <span class="threat-rank">01</span>
+      <span class="threat-name">Phishing Attacks</span>
+      <div class="threat-bar-wrap"><div class="threat-bar" style="width: 92%; background: linear-gradient(90deg, #ff4d6d, #ff8c69);"></div></div>
+      <span class="threat-pct">92%</span>
+    </div>
+    <div class="threat-item reveal">
+      <span class="threat-rank">02</span>
+      <span class="threat-name">Weak / Reused Passwords</span>
+      <div class="threat-bar-wrap"><div class="threat-bar" style="width: 85%; background: linear-gradient(90deg, #ffb703, #ffd166);"></div></div>
+      <span class="threat-pct">85%</span>
+    </div>
+    <div class="threat-item reveal">
+      <span class="threat-rank">03</span>
+      <span class="threat-name">Social Engineering Scams</span>
+      <div class="threat-bar-wrap"><div class="threat-bar" style="width: 78%; background: linear-gradient(90deg, #ff4d6d, #ff8c69);"></div></div>
+      <span class="threat-pct">78%</span>
+    </div>
+    <div class="threat-item reveal">
+      <span class="threat-rank">04</span>
+      <span class="threat-name">Unpatched Software & Apps</span>
+      <div class="threat-bar-wrap"><div class="threat-bar" style="width: 67%; background: linear-gradient(90deg, #00b8ff, #00e5a0);"></div></div>
+      <span class="threat-pct">67%</span>
+    </div>
+    <div class="threat-item reveal">
+      <span class="threat-rank">05</span>
+      <span class="threat-name">Public Wi-Fi Eavesdropping</span>
+      <div class="threat-bar-wrap"><div class="threat-bar" style="width: 54%; background: linear-gradient(90deg, #00e5a0, #00b8ff);"></div></div>
+      <span class="threat-pct">54%</span>
+    </div>
+    <div class="threat-item reveal">
+      <span class="threat-rank">06</span>
+      <span class="threat-name">Deepfake & AI Impersonation</span>
+      <div class="threat-bar-wrap"><div class="threat-bar" style="width: 41%; background: linear-gradient(90deg, #ffb703, #ffd166);"></div></div>
+      <span class="threat-pct">41%</span>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <div class="section-label" style="justify-content: center;">Test Your Knowledge</div>
+    <h2 class="section-title" style="text-align:center;">Are You Security<br>Aware?</h2>
+    <p style="color: var(--text-muted); text-align:center;">Take a quick question and see where you stand.</p>
+
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-q" id="quizQ">You receive an urgent email from your bank saying your account will be suspended unless you click a link and verify your details. What do you do?</div>
+      <div class="quiz-options" id="quizOpts">
+        <button class="quiz-opt" onclick="checkAnswer(this, false, 'Wrong! This is exactly how phishing scams work. Clicking that link likely leads to a fake site designed to steal your credentials.')">Click the link immediately — it looks urgent</button>
+        <button class="quiz-opt" onclick="checkAnswer(this, false, 'Calling the number in the email is risky too — it may go to scammers posing as your bank. Always use the number on the back of your card.')">Call the number provided in the email</button>
+        <button class="quiz-opt" onclick="checkAnswer(this, true, '✅ Correct! Never click links in emails claiming urgency. Open a new browser tab, type your bank\'s official address directly, or call the number on the back of your card. Legitimate banks never threaten account suspension via unsolicited email.')">Go directly to your bank\'s website or app independently</button>
+        <button class="quiz-opt" onclick="checkAnswer(this, false, 'Forwarding to a friend doesn\'t protect you. You still need to verify the claim through official channels first.')">Forward it to a friend for advice before acting</button>
+      </div>
+      <div class="quiz-result" id="quizResult"></div>
+      <button class="btn-primary" id="nextBtn" style="display:none; margin-top:1rem;" onclick="resetQuiz()">Try Another Question →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FACEBOOK CTA -->
+<div class="fb-cta" id="join">
+  <div class="fb-cta-inner">
+    <div class="fb-cta-content">
+      <h2>Join the Community<br>on Facebook</h2>
+      <p>Get daily security tips, participate in live Q&As, share experiences, and stay ahead of the latest threats — for free, with thousands of security-aware people just like you.</p>
+    </div>
+    <a href="https://facebook.com" target="_blank" class="btn-fb">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      Follow the Page
+    </a>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div class="newsletter-inner">
+    <h3>Weekly Security Digest</h3>
+    <p>Get the top 3 security tips of the week delivered to your inbox every Sunday. No spam, ever.</p>
+    <div class="email-form">
+      <input type="email" class="email-input" placeholder="your@email.com" id="emailInput">
+      <button class="btn-sub" onclick="handleSub()">Subscribe Free</button>
+    </div>
+    <p id="subMsg" style="margin-top:0.8rem; font-size:0.8rem; color: var(--accent); display:none;">✓ You're subscribed! Check your inbox.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">🛡 Personal<span>Security</span>Hacks</div>
+  <ul class="footer-links">
+    <li><a href="#tips">Security Tips</a></li>
+    <li><a href="#threats">Threats</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#join">Facebook</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 PersonalSecurityHacks · Security education for everyone</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Quiz logic
+  const questions = [
+    {
+      q: "You receive an urgent email from your bank saying your account will be suspended unless you click a link and verify your details. What do you do?",
+      opts: [
+        { text: "Click the link immediately — it looks urgent", correct: false, explain: "❌ This is exactly how phishing scams work. Clicking that link leads to a fake site built to steal your credentials." },
+        { text: "Call the phone number provided in the email", correct: false, explain: "❌ That number may connect you directly to scammers. Always use the number on the back of your debit/credit card." },
+        { text: "Go directly to your bank's official website or app", correct: true, explain: "✅ Correct! Never click email links claiming urgency. Open your bank's app or type the URL directly. Legitimate banks never threaten suspension via unsolicited email." },
+        { text: "Forward it to a friend for advice", correct: false, explain: "❌ You still need to verify the claim yourself. Go directly to your bank through trusted channels." }
+      ]
+    },
+    {
+      q: "Which of the following is the strongest password?",
+      opts: [
+        { text: "Password123!", correct: false, explain: "❌ This is one of the most common passwords in the world. Hackers crack it instantly." },
+        { text: "MyDogNameIs$Rex2019", correct: false, explain: "❌ Personal info (pets, years) makes passwords guessable through social engineering." },
+        { text: "T7#mQ!vXp2@kL9&n", correct: true, explain: "✅ Correct! A random mix of uppercase, lowercase, numbers, and symbols with no dictionary words is very hard to crack." },
+        { text: "ilovemyfamily2024", correct: false, explain: "❌ Long but predictable. Dictionary-based cracking tools break this quickly." }
+      ]
+    },
+    {
+      q: "You're at a coffee shop and need to access your online banking. What should you do?",
+      opts: [
+        { text: "Use the coffee shop's free Wi-Fi — it's convenient", correct: false, explain: "❌ Public Wi-Fi is unencrypted. Anyone on the same network can potentially intercept your traffic." },
+        { text: "Use your mobile data with a VPN enabled", correct: true, explain: "✅ Correct! Mobile data is far safer than public Wi-Fi. Adding a VPN encrypts your connection even further for sensitive tasks." },
+        { text: "Wait until you get home to a trusted network", correct: false, explain: "This is safe, but mobile data + VPN is the correct and practical answer for when you need access urgently." },
+        { text: "Ask the barista for the Wi-Fi password — a password makes it safe", correct: false, explain: "❌ A Wi-Fi password doesn't protect data between users on the same network. Man-in-the-middle attacks still work." }
+      ]
+    }
+  ];
+
+  let currentQ = 0;
+
+  function loadQuestion(idx) {
+    const q = questions[idx];
+    document.getElementById('quizQ').textContent = q.q;
+    const optsDiv = document.getElementById('quizOpts');
+    optsDiv.innerHTML = '';
+    q.opts.forEach((opt) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt.text;
+      btn.onclick = () => checkAnswer(btn, opt.correct, opt.explain);
+      optsDiv.appendChild(btn);
+    });
+    document.getElementById('quizResult').classList.remove('show', 'pass', 'fail');
+    document.getElementById('quizResult').textContent = '';
+    document.getElementById('nextBtn').style.display = 'none';
+  }
+
+  function checkAnswer(btn, correct, explanation) {
+    const allBtns = document.querySelectorAll('.quiz-opt');
+    allBtns.forEach(b => b.disabled = true);
+    btn.classList.add(correct ? 'correct' : 'wrong');
+    const result = document.getElementById('quizResult');
+    result.textContent = explanation;
+    result.className = 'quiz-result show ' + (correct ? 'pass' : 'fail');
+    document.getElementById('nextBtn').style.display = 'inline-flex';
+  }
+
+  function resetQuiz() {
+    currentQ = (currentQ + 1) % questions.length;
+    loadQuestion(currentQ);
+  }
+
+  loadQuestion(0);
+
+  // Newsletter
+  function handleSub() {
+    const val = document.getElementById('emailInput').value;
+    if(val && val.includes('@')) {
+      document.getElementById('subMsg').style.display = 'block';
+      document.getElementById('emailInput').value = '';
+    }
+  }
+
+  // Animate threat bars on scroll
+  const threatBars = document.querySelectorAll('.threat-bar');
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.style.width = e.target.style.width;
+      }
+    });
+  }, { threshold: 0.3 });
+
+  threatBars.forEach(bar => {
+    const finalWidth = bar.style.width;
+    bar.style.width = '0%';
+    setTimeout(() => {
+      barObserver.observe(bar);
+      const obs2 = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if(e.isIntersecting) { e.target.style.width = finalWidth; obs2.disconnect(); }
+        });
+      }, { threshold: 0.3 });
+      obs2.observe(bar);
+    }, 100);
+  });
+</script>
+</body>
+</html>
